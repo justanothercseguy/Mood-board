@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Bored</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Welcome / Landing Screen -->
+  <div class="welcome-overlay <%= showMain ? 'hidden' : '' %>" id="landing-screen">
+    <div class="emoji-bg">🎧 🎬 📸 💿 🎮 💌 📼 🎨 🎧 🎬</div>
+    <div class="card">
+      <h1>Welcome to a Mood Board</h1>
+      <p>Well, Quite literally</p>
+      <button id="enter-btn">Enter</button>
+    </div>
+  </div>
+
+  <!-- Main Interface -->
+  <div id="main-interface" class="wrapper <%= showMain ? '' : 'hidden' %>">
+    <h1>Let’s find something for you to do
+      <br>
+      ♡ · ꫂ❁ · ⋆˚꩜｡ · 𐙚⋆°｡⋆♡ · 𐙚 · ⋆. 𐙚 ˚ · ᥫ᭡ · ˚˖𓍢
+    </h1>
+
+    <form action="/" method="POST">
+      <select name="type">
+        <option value="">Random type</option>
+        <option value="education">Education</option>
+        <option value="charity">Charity</option>
+        <option value="recreational">Recreational</option>
+        <option value="relaxation">Relaxation</option>
+        <option value="busywork">Busywork</option>
+        <option value="social">Social</option>
+        <option value="diy">DIY</option>
+        <option value="music">Music</option>
+      </select>
+
+      <select name="participants">
+        <option value="">Any number of people</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+
+      <button type="submit">Go</button>
+    </form>
+
+    <% if (locals.data) { %>
+  <div class="activity-card <%= data.type %>">
+    <h2><%= data.activity %></h2>
+    <p><strong>Type:</strong> <%= data.type %></p>
+    <p><strong>Participants:</strong> <%= data.participants %></p>
+  </div>
+<% } %>
+
+
+    <% if (locals.error) { %>
+      <div class="result"><%= error %></div>
+    <% } %>
+  </div>
+
+  <script>
+  document.getElementById("enter-btn").addEventListener("click", function () {
+    const landing = document.getElementById("landing-screen");
+    const main = document.getElementById("main-interface");
+
+    // 🎵 Background audio setup
+    const bgMusic = new Audio("public/sounds/bg-music.mp3");
+    bgMusic.loop = true;
+    bgMusic.volume = 0.2;
+    bgMusic.play();
+
+    // ✨ Page transition
+    landing.classList.add("fade-out");
+    setTimeout(() => {
+      landing.style.display = "none";
+      main.classList.remove("hidden");
+    }, 1000);
+  });
+</script>
+
+  <footer>
+  <div class="emoji-container">
+    <span class="floating-emoji">˖°🐚🫧</span>
+    <span class="floating-emoji">𖹭🎨𖹭</span>
+    <span class="floating-emoji">࣪🎧ྀི♪⋆.✮</span>
+    <span class="floating-emoji">ᶻ 𝗓 𐰁 .ᐟ📚ᶻ 𝗓 𐰁 .ᐟ</span>
+    <span class="floating-emoji">｡𖦹°‧🍳｡𖦹°‧</span>
+  </div>
+</footer>
+
+</body>
+</html>
